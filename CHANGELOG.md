@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- added: `run_experiment.py --resolution=WIDTHxHEIGHT` runs the experiment at another resolution than the one saved in it (sets `width` and `height` before the display opens)
+
 ## [4.0.6] - 2026-11-08
 
 - readme and package description: what the plugin does in clearer words, what each setting does, installation with pip
