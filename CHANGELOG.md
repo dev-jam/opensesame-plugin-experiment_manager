@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.1.0] - 2026-12-13
 
 - added: `run_experiment.py --resolution=WIDTHxHEIGHT` runs the experiment at another resolution than the one saved in it (sets `width` and `height` before the display opens)
 
@@ -114,7 +114,8 @@ Final release for OpenSesame 3 API
 
 
 
-[Unreleased]: https://github.com/dev-jam/opensesame-plugin-experiment_manager/compare/4.0.6...HEAD
+[Unreleased]: https://github.com/dev-jam/opensesame-plugin-experiment_manager/compare/4.1.0...HEAD
+[4.1.0]: https://github.com/dev-jam/opensesame-plugin-experiment_manager/compare/4.0.6...4.1.0
 [4.0.6]: https://github.com/dev-jam/opensesame-plugin-experiment_manager/compare/4.0.5...4.0.6
 [4.0.5]: https://github.com/dev-jam/opensesame-plugin-experiment_manager/compare/4.0.4...4.0.5
 [4.0.4]: https://github.com/dev-jam/opensesame-plugin-experiment_manager/compare/4.0.3...4.0.4
