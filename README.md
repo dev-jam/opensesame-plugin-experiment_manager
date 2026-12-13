@@ -48,6 +48,13 @@ interpreter of OpenSesame:
 
     python run_experiment.py experiment.osexp --subject=3 --logfile=log.csv --fullscreen
 
+`--resolution=WIDTHxHEIGHT` (e.g. `--resolution=1920x1080`) runs the
+experiment at another resolution than the one saved in it: it sets the
+experiment variables `width` and `height` before the display opens. The
+experiment must be made for that resolution (e.g. stimuli per resolution).
+In fullscreen, the PsychoPy backend uses the size of the screen, so set the
+screen to the same resolution first.
+
 Exit codes: 0 = finished, 1 = error, 2 = invalid arguments, 3 = aborted by
 the user.
 

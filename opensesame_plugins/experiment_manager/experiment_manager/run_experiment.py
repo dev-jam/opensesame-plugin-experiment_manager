@@ -20,10 +20,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Runs a single OpenSesame experiment without the GUI. This replaces the
 opensesamerun command, which no longer works in OpenSesame 4.1, and accepts
-its options --subject, --logfile and --fullscreen.
+its options --subject, --logfile and --fullscreen. --resolution runs the
+experiment at another resolution than the one saved in the file.
 
 Usage: python run_experiment.py experiment.osexp [--subject=N]
-       [--logfile=FILE] [--fullscreen]
+       [--logfile=FILE] [--fullscreen] [--resolution=WIDTHxHEIGHT]
 """
 
 __author__ = "Bob Rosbag"
@@ -36,6 +37,11 @@ import traceback
 from enum import IntEnum
 
 
+# Bounds of --resolution: larger values are not a display resolution
+RESOLUTION_MIN = 1
+RESOLUTION_MAX = 16384
+
+
 class ExitCode(IntEnum):
     OK = 0
     ERROR = 1
@@ -44,8 +50,11 @@ class ExitCode(IntEnum):
 
 
 def run_experiment(exp_file_path, subject_nr=0, log_file_path=None,
-                   fullscreen=False):
+                   fullscreen=False, resolution=None):
     """Runs an experiment and returns an ExitCode.
+
+    resolution is None (the width and height saved in the experiment) or a
+    (width, height) tuple, which replaces them before the display opens.
 
     libopensesame is imported here, so that importing this module (for
     ExitCode) and printing the help text stay fast.
@@ -64,6 +73,10 @@ def run_experiment(exp_file_path, subject_nr=0, log_file_path=None,
                      experiment_path=exp_file_path, fullscreen=fullscreen,
                      subject_nr=subject_nr,
                      logfile=os.path.abspath(log_file_path))
+    if resolution is not None:
+        # The display opens in exp.run() with the width and height of the
+        # experiment variables, so they are set here, before it opens
+        exp.var.width, exp.var.height = resolution
     try:
         # run() seeds the random generators and calls end() itself when the
         # experiment finishes normally
@@ -110,6 +123,21 @@ def _end(exp):
         traceback.print_exc()
 
 
+def parse_resolution(text):
+    """argparse type of --resolution: 'WIDTHxHEIGHT' -> (width, height)."""
+    parts = text.lower().split('x')
+    if len(parts) != 2 or not all(p.isdigit() for p in parts):
+        raise argparse.ArgumentTypeError(
+            f"'{text}' is not WIDTHxHEIGHT, e.g. 1920x1080")
+    width, height = (int(p) for p in parts)
+    for value in (width, height):
+        if not RESOLUTION_MIN <= value <= RESOLUTION_MAX:
+            raise argparse.ArgumentTypeError(
+                f"'{text}': width and height must be between "
+                f"{RESOLUTION_MIN} and {RESOLUTION_MAX}")
+    return width, height
+
+
 def parse_args(argv):
     parser = argparse.ArgumentParser(
         prog='run_experiment.py',
@@ -124,13 +152,18 @@ def parse_args(argv):
                         help='log file (default: subject-<nr>.csv)')
     parser.add_argument('-f', '--fullscreen', action='store_true',
                         help='run fullscreen')
+    parser.add_argument('-r', '--resolution', type=parse_resolution,
+                        metavar='WIDTHxHEIGHT',
+                        help='run at this resolution instead of the width '
+                             'and height saved in the experiment, e.g. '
+                             '1920x1080')
     return parser.parse_args(argv)
 
 
 def main(argv=None):
     args = parse_args(argv)
     return run_experiment(args.experiment, args.subject, args.logfile,
-                          args.fullscreen)
+                          args.fullscreen, args.resolution)
 
 
 if __name__ == '__main__':
